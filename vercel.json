@@ -1,10 +1,13 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "front": {
-      "root": "Front/"
-    },
     "back": {
-      "root": "Back/"
+      "root": "Back",
+      "framework": "django"
+    },
+    "front": {
+      "root": "Front",
+      "framework": "vite"
     }
   },
   "rewrites": [

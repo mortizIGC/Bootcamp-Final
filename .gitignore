@@ -1,0 +1,20 @@
+# Secrets (Neon connection string, Gemini key)
+.env
+.env.*
+!.env.example
+
+# Python / Django
+__pycache__/
+*.pyc
+*.sqlite3
+*.db
+.venv/
+venv/
+
+# Node / React
+node_modules/
+dist/
+
+# System and editor
+.DS_Store
+.vscode/

@@ -4,7 +4,7 @@ import PageHeader from "../components/PageHeader";
 import EmptyState from "../components/EmptyState";
 import { useLogbooks } from "../context/LogbookContext";
 import { downloadCSV, downloadExcel } from "../utils/export";
-import { formatDate } from "../utils/dates";
+import { formatDate, formatDateTime } from "../utils/dates";
 
 export default function HistoryPage() {
   const { history, historyError, removeFromHistory } = useLogbooks();
@@ -75,7 +75,7 @@ export default function HistoryPage() {
                             {taken} / {lb.medications.length}
                           </td>
                           <td>{lb.feeling_score ?? "—"} / 5</td>
-                          <td>{lb.reviewed_at ? new Date(lb.reviewed_at).toLocaleString() : "—"}</td>
+                          <td>{formatDateTime(lb.reviewed_at) || "—"}</td>
                           <td>
                             <div className="row-actions">
                               <Icon name={open ? "expand_less" : "expand_more"} />

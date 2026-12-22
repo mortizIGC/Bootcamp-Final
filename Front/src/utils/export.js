@@ -1,4 +1,4 @@
-import { formatDate } from "./dates";
+import { formatDate, formatDateTime } from "./dates";
 import * as XLSX from "xlsx";
 
 // One row per logbook
@@ -14,7 +14,7 @@ function logbookRows(logbooks) {
     Feeling: lb.feeling_score,
     Doses_Taken: `${lb.medications.filter((m) => m.taken).length}/${lb.medications.length}`,
     Notes: lb.notes,
-    Reviewed_At: lb.reviewed_at,
+    Reviewed_At: formatDateTime(lb.reviewed_at),
   }));
 }
 

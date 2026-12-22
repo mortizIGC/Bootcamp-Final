@@ -26,3 +26,15 @@ export function parseDate(text) {
   if (!month || date.getUTCDate() !== day || date.getUTCMonth() !== month - 1) return null;
   return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
+
+// "2026-12-22T22:53:49Z" -> "22/Dec/2026, 5:53 PM" in the user's local time
+export function formatDateTime(iso) {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  const day = String(date.getDate()).padStart(2, "0");
+  const hours = date.getHours() % 12 || 12;
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const ampm = date.getHours() < 12 ? "AM" : "PM";
+  return `${day}/${MONTHS[date.getMonth()]}/${date.getFullYear()}, ${hours}:${minutes} ${ampm}`;
+}

@@ -1,0 +1,14 @@
+{
+  "services": {
+    "front": {
+      "root": "Front/"
+    },
+    "back": {
+      "root": "Back/"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "back" } },
+    { "source": "/(.*)", "destination": { "service": "front" } }
+  ]
+}

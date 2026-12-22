@@ -1,8 +1,11 @@
 import { SAMPLE_LOGBOOK } from "./sample";
 
-// When VITE_API_URL is empty the app works in demo mode (no backend needed)
-const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
-export const USE_MOCK = !API_URL;
+// VITE_API_URL empty -> demo mode (no backend needed)
+// VITE_API_URL "/"   -> the API is on the same domain (Vercel Services)
+// VITE_API_URL "http://localhost:8000" -> the API runs on another address
+const RAW_API_URL = import.meta.env.VITE_API_URL || "";
+export const USE_MOCK = !RAW_API_URL;
+const API_URL = RAW_API_URL.replace(/\/$/, "");
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
